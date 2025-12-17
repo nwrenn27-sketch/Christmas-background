@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas Loading</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            background: linear-gradient(to bottom, #0a1628 0%, #1a3a52 50%, #2d1b4e 100%);
+            font-family: 'Arial', sans-serif;
+            height: 100vh;
+        }
+
+        /* Stars */
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Town */
+        .town {
+            position: absolute;
+            bottom: 80px;
+            width: 100%;
+            height: 35%;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            padding: 0 5%;
+            z-index: 2;
+        }
+
+        .grass {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 80px;
+            background: linear-gradient(to bottom, #4caf50, #2e7d32);
+            z-index: 1;
+        }
+
+        .building {
+            position: relative;
+            background: linear-gradient(to bottom, #5d4037, #3e2723);
+            border-radius: 0;
+            box-shadow: inset -3px 0 10px rgba(0,0,0,0.3),
+                        0 5px 20px rgba(0,0,0,0.5);
+        }
+
+        .window {
+            position: absolute;
+            background: #ffeb3b;
+            box-shadow: 0 0 10px rgba(255,235,59,0.8);
+            border-radius: 2px;
+        }
+
+        .roof {
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 55px solid transparent;
+            border-right: 55px solid transparent;
+            border-bottom: 35px solid #8b0000;
+        }
+
+        /* Snow on roofs for Christmas effect */
+        .roof-snow {
+            position: absolute;
+            top: -38px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 12px;
+            background: #ffffff;
+            border-radius: 50% 50% 0 0;
+            box-shadow: 0 2px 8px rgba(255,255,255,0.6);
+        }
+
+        /* Wreath on front of house */
+        .wreath {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 18px;
+            height: 18px;
+            border: 3px solid #2e7d32;
+            border-radius: 50%;
+            background: transparent;
+        }
+
+        .wreath-bow {
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: #d32f2f;
+            border-radius: 2px;
+        }
+
+        .chimney {
+            position: absolute;
+            width: 18px;
+            height: 30px;
+            background: linear-gradient(to right, #8b4513, #a0522d);
+            top: -55px;
+            right: 15px;
+            border-radius: 3px 3px 0 0;
+            border: 2px solid #654321;
+            box-shadow: inset -2px 0 5px rgba(0,0,0,0.3);
+            transform: rotate(-5deg);
+        }
+
+        .smoke {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle, #e0e0e0, #bdbdbd);
+            border-radius: 50%;
+            top: -12px;
+            left: 50%;
+            animation: smoke 3s infinite;
+        }
+
+        @keyframes smoke {
+            0% { transform: translateY(0) translateX(-50%) scale(1); opacity: 0.8; }
+            100% { transform: translateY(-60px) translateX(-50%) scale(2); opacity: 0; }
+        }
+
+        /* Christmas decorations on buildings */
+        .lights {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 10px;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .light {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            animation: blink 1s infinite;
+        }
+
+        .light:nth-child(1) { background: #ff0000; }
+        .light:nth-child(2) { background: #00ff00; animation-delay: 0.33s; }
+        .light:nth-child(3) { background: #0000ff; animation-delay: 0.66s; }
+        .light:nth-child(4) { background: #ffff00; }
+        .light:nth-child(5) { background: #ff00ff; animation-delay: 0.33s; }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.8); }
+        }
+
+        /* Santa and sleigh */
+        .santa-container {
+            position: absolute;
+            top: 25%;
+            animation: fly 15s linear infinite;
+        }
+
+        @keyframes fly {
+            0% { left: -450px; }
+            100% { left: 110%; }
+        }
+
+        .sleigh {
+            position: relative;
+            width: 400px;
+            height: 80px;
+            transform: scaleX(-1);
+        }
+
+        .sleigh-body {
+            position: absolute;
+            width: 140px;
+            height: 60px;
+            background: linear-gradient(135deg, #8b0000 0%, #dc143c 40%, #8b0000 100%);
+            border-radius: 30px 30px 20px 20px;
+            bottom: 0;
+            right: 20px;
+            border: 5px solid #ff0000;
+            box-shadow: inset 0 -8px 15px rgba(0,0,0,0.4),
+                        inset 0 8px 15px rgba(255,255,255,0.2),
+                        0 8px 20px rgba(0,0,0,0.5);
+        }
+
+        .sleigh-trim {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            height: 10px;
+            background: linear-gradient(90deg, #FFD700, #FFA500, #FFD700);
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .sleigh-ornament {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #FFD700;
+            border-radius: 50%;
+            border: 2px solid #DAA520;
+            box-shadow: inset 0 2px 4px rgba(255,255,255,0.5);
+        }
+
+        .ornament-1 { top: 30px; left: 15px; }
+        .ornament-2 { top: 30px; right: 15px; }
+        .ornament-3 { bottom: 15px; left: 30px; }
+        .ornament-4 { bottom: 15px; right: 30px; }
+
+        .sleigh-runner {
+            position: absolute;
+            width: 160px;
+            height: 12px;
+            background: linear-gradient(to right, #FFD700, #FFA500, #FFD700);
+            border-radius: 60px 60px 0 0;
+            bottom: -10px;
+            right: 10px;
+            border: 3px solid #DAA520;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.4),
+                        inset 0 2px 5px rgba(255,255,255,0.3);
+        }
+
+        .sleigh-runner-curve {
+            position: absolute;
+            width: 40px;
+            height: 20px;
+            background: linear-gradient(to right, #FFD700, #FFA500);
+            border-radius: 0 0 20px 20px;
+            bottom: -10px;
+            left: -35px;
+            border: 3px solid #DAA520;
+            border-top: none;
+            box-shadow: inset 0 -2px 5px rgba(255,255,255,0.3);
+        }
+
+        .sleigh-back {
+            position: absolute;
+            width: 8px;
+            height: 45px;
+            background: linear-gradient(to right, #8b0000, #cc0000);
+            right: 5px;
+            bottom: 10px;
+            border-radius: 5px 0 0 5px;
+            border: 2px solid #660000;
+            box-shadow: inset 2px 0 5px rgba(0,0,0,0.3);
+        }
+
+        .sleigh-bag {
+            position: absolute;
+            width: 70px;
+            height: 50px;
+            background: linear-gradient(135deg, #654321, #8b6914);
+            border-radius: 50% 50% 45% 45%;
+            right: 20px;
+            top: -20px;
+            border: 3px solid #4a3016;
+            box-shadow: inset -8px -8px 15px rgba(0,0,0,0.4),
+                        inset 5px 5px 10px rgba(139,105,20,0.3),
+                        0 5px 15px rgba(0,0,0,0.5);
+        }
+
+        .bag-tie {
+            position: absolute;
+            width: 20px;
+            height: 4px;
+            background: linear-gradient(to right, #DAA520, #FFD700, #DAA520);
+            top: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .bag-highlight {
+            position: absolute;
+            width: 30px;
+            height: 20px;
+            background: radial-gradient(ellipse at center, rgba(139,105,20,0.6), transparent);
+            top: 15px;
+            left: 10px;
+            border-radius: 50%;
+        }
+
+        /* Santa positioned at FRONT of sleigh (left side when flipped) as the driver */
+        .santa {
+            position: absolute;
+            left: 235px; /* Front of sleigh - visually "driving" */
+            bottom: 25px; /* Slightly elevated above sleigh edge */
+            width: 40px;
+            height: 55px;
+            z-index: 6; /* Above sleigh so he's clearly visible */
+        }
+
+        .santa-head {
+            width: 28px;
+            height: 28px;
+            background: #ffd1a3;
+            border-radius: 50%;
+            position: absolute;
+            top: 0;
+            left: 6px;
+        }
+
+        .santa-eye {
+            width: 3px;
+            height: 3px;
+            background: #000;
+            border-radius: 50%;
+            position: absolute;
+            top: 10px;
+        }
+
+        .santa-eye-left {
+            left: 7px;
+        }
+
+        .santa-eye-right {
+            right: 7px;
+        }
+
+        .santa-mouth {
+            width: 8px;
+            height: 4px;
+            border: 2px solid #000;
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            position: absolute;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .santa-beard {
+            width: 20px;
+            height: 10px;
+            background: white;
+            border-radius: 0 0 10px 10px;
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .santa-hat {
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-bottom: 25px solid #ff0000;
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .santa-hat-pom {
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .santa-body {
+            width: 32px;
+            height: 30px;
+            background: #ff0000;
+            position: absolute;
+            bottom: 0;
+            left: 4px;
+            border-radius: 5px;
+        }
+
+        .santa-belt {
+            width: 100%;
+            height: 5px;
+            background: #000;
+            position: absolute;
+            top: 50%;
+        }
+
+        .belt-buckle {
+            width: 8px;
+            height: 8px;
+            background: #FFD700;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 1px solid #000;
+        }
+
+        /* Reindeer */
+        .reindeer {
+            position: absolute;
+            bottom: 20px;
+            width: 30px;
+            height: 35px;
+        }
+
+        .reindeer-body {
+            width: 22px;
+            height: 16px;
+            background: #8b4513;
+            border-radius: 8px;
+            position: absolute;
+            bottom: 8px;
+            left: 4px;
+        }
+
+        .reindeer-head {
+            width: 14px;
+            height: 14px;
+            background: #8b4513;
+            border-radius: 50%;
+            position: absolute;
+            left: -8px;
+            bottom: 12px;
+        }
+
+        .reindeer-legs {
+            position: absolute;
+            bottom: 0;
+            left: 6px;
+            width: 18px;
+            height: 8px;
+        }
+
+        .reindeer-leg {
+            width: 2px;
+            height: 8px;
+            background: #654321;
+            position: absolute;
+            bottom: 0;
+        }
+
+        .leg1 { left: 0; }
+        .leg2 { left: 6px; }
+        .leg3 { left: 12px; }
+        .leg4 { left: 18px; }
+
+        .antler {
+            width: 2px;
+            height: 10px;
+            background: #654321;
+            position: absolute;
+            top: -8px;
+        }
+
+        .antler-left {
+            left: 3px;
+            transform: rotate(-20deg);
+        }
+
+        .antler-right {
+            right: 3px;
+            transform: rotate(20deg);
+        }
+
+        .red-nose {
+            width: 5px;
+            height: 5px;
+            background: #ff0000;
+            border-radius: 50%;
+            position: absolute;
+            left: -3px;
+            top: 50%;
+            box-shadow: 0 0 10px #ff0000;
+            animation: glow 1s infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 10px #ff0000; }
+            50% { box-shadow: 0 0 20px #ff0000, 0 0 30px #ff0000; }
+        }
+
+        /* Ropes connecting reindeer to sleigh */
+        .rope {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #654321 10%, #654321 90%, transparent);
+            transform-origin: right center;
+        }
+
+        /* Main harness line */
+        .main-harness {
+            position: absolute;
+            height: 3px;
+            background: #654321;
+            bottom: 34px;
+            left: 15px;
+            width: 215px;
+            z-index: 1;
+        }
+
+        /* Presents falling - with fade out before hitting ground */
+        .present {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            animation: fall 4s linear forwards; /* 'forwards' keeps final state */
+            z-index: 1; /* Behind sleigh and Santa */
+        }
+
+        .present-box {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .box-ribbon-h {
+            position: absolute;
+            width: 100%;
+            height: 5px;
+            background: #FFD700;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .box-ribbon-v {
+            position: absolute;
+            width: 5px;
+            height: 100%;
+            background: #FFD700;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .bow {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 15px;
+            height: 8px;
+            background: #FFD700;
+            border-radius: 50%;
+        }
+
+        /* Fall animation with horizontal drift and fade out */
+        @keyframes fall {
+            0% {
+                transform: translateY(0) translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+            70% {
+                opacity: 1; /* Stay visible most of the way down */
+            }
+            100% {
+                transform: translateY(600px) translateX(30px) rotate(360deg);
+                opacity: 0; /* Fade out before hitting ground */
+            }
+        }
+
+        /* Message */
+        .message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 3em;
+            font-weight: bold;
+            text-shadow: 0 0 20px rgba(255,255,255,0.8),
+                         0 0 40px rgba(255,215,0,0.6);
+            z-index: 100;
+            text-align: center;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.05); }
+        }
+
+        .loading-dots {
+            font-size: 0.5em;
+            letter-spacing: 3px;
+        }
+
+        /* Snow */
+        .snowflake {
+            position: absolute;
+            color: white;
+            font-size: 1em;
+            animation: snowfall linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes snowfall {
+            0% { top: -10%; transform: translateX(0) rotate(0deg); }
+            100% { top: 110%; transform: translateX(100px) rotate(360deg); }
+        }
+
+        /* Snowman scene */
+        .snowman-scene {
+            position: absolute;
+            bottom: 15px;
+            left: 20%;
+            z-index: 3;
+        }
+
+        .snowman {
+            position: relative;
+            display: inline-block;
+        }
+
+        .snowman-bottom {
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle at 30% 30%, #ffffff, #e0e0e0);
+            border-radius: 50%;
+            position: relative;
+            border: 2px solid #bdbdbd;
+        }
+
+        .snowman-middle {
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle at 30% 30%, #ffffff, #e0e0e0);
+            border-radius: 50%;
+            position: absolute;
+            top: -35px;
+            left: 5px;
+            border: 2px solid #bdbdbd;
+        }
+
+        .snowman-head {
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle at 30% 30%, #ffffff, #e0e0e0);
+            border-radius: 50%;
+            position: absolute;
+            top: -60px;
+            left: 10px;
+            border: 2px solid #bdbdbd;
+        }
+
+        .snowman-hat {
+            width: 25px;
+            height: 15px;
+            background: #212121;
+            position: absolute;
+            top: -70px;
+            left: 12.5px;
+            border-radius: 2px 2px 0 0;
+        }
+
+        .snowman-hat-brim {
+            width: 35px;
+            height: 4px;
+            background: #212121;
+            position: absolute;
+            top: -56px;
+            left: 7.5px;
+            border-radius: 2px;
+        }
+
+        .snowman-eye {
+            width: 3px;
+            height: 3px;
+            background: #212121;
+            border-radius: 50%;
+            position: absolute;
+            top: -52px;
+        }
+
+        .eye-left { left: 17px; }
+        .eye-right { left: 26px; }
+
+        .snowman-nose {
+            width: 0;
+            height: 0;
+            border-top: 3px solid transparent;
+            border-bottom: 3px solid transparent;
+            border-left: 8px solid #ff6f00;
+            position: absolute;
+            top: -48px;
+            left: 30px;
+        }
+
+        .snowman-button {
+            width: 4px;
+            height: 4px;
+            background: #212121;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .button-1 { top: -30px; left: 20px; }
+        .button-2 { top: -20px; left: 20px; }
+
+        /* Kids building snowman */
+        .kid {
+            position: absolute;
+            bottom: 0;
+        }
+
+        .kid-body {
+            width: 20px;
+            height: 30px;
+            background: #2196f3;
+            border-radius: 3px;
+            position: relative;
+        }
+
+        .kid-head {
+            width: 15px;
+            height: 15px;
+            background: #ffd1a3;
+            border-radius: 50%;
+            position: absolute;
+            top: -12px;
+            left: 2.5px;
+        }
+
+        .kid-hat {
+            width: 18px;
+            height: 8px;
+            background: #f44336;
+            border-radius: 10px 10px 0 0;
+            position: absolute;
+            top: -18px;
+            left: 1px;
+        }
+
+        .kid-arm {
+            width: 12px;
+            height: 3px;
+            background: #2196f3;
+            position: absolute;
+            top: 5px;
+        }
+
+        .arm-left {
+            left: -10px;
+            transform: rotate(-45deg);
+        }
+
+        .arm-right {
+            right: -10px;
+            transform: rotate(45deg);
+        }
+    </style>
+</head>
+<body>
+    <!-- Stars -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Message -->
+    <div class="message">
+        Merry Christmas!
+        <div class="loading-dots">• • •</div>
+    </div>
+
+    <!-- Santa and Sleigh -->
+    <div class="santa-container" id="santa-container">
+        <div class="sleigh">
+            <!-- 9 Reindeer in formation -->
+            <!-- Front row (lead) - Rudolph -->
+            <div class="reindeer" style="left: 0px; bottom: 35px;">
+                <div class="reindeer-body"></div>
+                <div class="reindeer-head">
+                    <div class="antler antler-left"></div>
+                    <div class="antler antler-right"></div>
+                    <div class="red-nose"></div>
+                </div>
+                <div class="reindeer-legs">
+                    <div class="reindeer-leg leg1"></div>
+                    <div class="reindeer-leg leg2"></div>
+                </div>
+            </div>
+            <!-- Second row -->
+            <div class="reindeer" style="left: 45px; bottom: 30px;">
+                <div class="reindeer-body"></div>
+                <div class="reindeer-head">
+                    <div class="antler antler-left"></div>
+                    <div class="antler antler-right"></div>
+                </div>
+                <div class="reindeer-legs">
+                    <div class="reindeer-leg leg1"></div>
+                    <div class="reindeer-leg leg2"></div>
+                </div>
+            </div>
+            <div class="reindeer" style="left: 45px; bottom: 38px;">
+                <div class="reindeer-body"></div>
+                <div class="reindeer-head">
+                    <div class="antler antler-left"></div>
+                    <div class="antler antler-right"></div>
+                </div>
+                <div class="reindeer-legs">
+                    <div class="reindeer-leg leg1"></div>
+                    <div class="reindeer-leg leg2"></div>
+                </div>
+            </div>
+            <!-- Third row -->
+            <div class="reindeer" style="left: 90px; bottom: 25px;">
+                <div class="reindeer-body"></div>
+                <div class="reindeer-head">
+                    <div class="antler antler-left"></div>
+                    <div class="antler antler-right"></div>
+                </div>
+                <div class="reindeer-legs">
+                    <div class="reindeer-leg leg1"></div>
+                    <div class="reindeer-leg leg2"></div>
+                </div>
+            </div>
+            <div class="reindeer" style="left: 90px; bottom: 43px;">
+                <div class="reindeer-body"></div>
+                <div class="reindeer-head">
+                    <div class="antler antler-left"></div>
+                    <div class="antler antler-right"></div>
+                </div>
+                <div class="reindeer-legs">
+                    <div class="reindeer-leg leg1"></div>
+                    <div class="reindeer-leg leg2"></div>
+                </div>
+            </div>
+            <!-- Fourth row -->
+            <div class="reindeer" style="left: 135px; bottom: 20px;">
+                <div class="reindeer-body"></div>
+                <div class="reindeer-head">
+                    <div class="antler antler-left"></div>
+                    <div class="antler antler-right"></div>
+                </div>
+                <div class="reindeer-legs">
+                    <div class="reindeer-leg leg1"></div>
+                    <div class="reindeer-leg leg2"></div>
+                </div>
+            </div>
+            <div class="reindeer" style="left: 135px; bottom: 48px;">
+                <div class="reindeer-body"></div>
+                <div class="reindeer-head">
+                    <div class="antler antler-left"></div>
+                    <div class="antler antler-right"></div>
+                </div>
+                <div class="reindeer-legs">
+                    <div class="reindeer-leg leg1"></div>
+                    <div class="reindeer-leg leg2"></div>
+                </div>
+            </div>
+            <!-- Fifth row (closest to sleigh) -->
+            <div class="reindeer" style="left: 180px; bottom: 15px;">
+                <div class="reindeer-body"></div>
+                <div class="reindeer-head">
+                    <div class="antler antler-left"></div>
+                    <div class="antler antler-right"></div>
+                </div>
+                <div class="reindeer-legs">
+                    <div class="reindeer-leg leg1"></div>
+                    <div class="reindeer-leg leg2"></div>
+                </div>
+            </div>
+            <div class="reindeer" style="left: 180px; bottom: 53px;">
+                <div class="reindeer-body"></div>
+                <div class="reindeer-head">
+                    <div class="antler antler-left"></div>
+                    <div class="antler antler-right"></div>
+                </div>
+                <div class="reindeer-legs">
+                    <div class="reindeer-leg leg1"></div>
+                    <div class="reindeer-leg leg2"></div>
+                </div>
+            </div>
+
+            <!-- Main harness line running from Rudolph to sleigh -->
+            <div class="main-harness"></div>
+
+            <!-- Individual ropes connecting each reindeer to main harness -->
+            <!-- Rudolph's connection -->
+            <div class="rope" style="left: 15px; width: 35px; bottom: 39px; height: 1.5px;"></div>
+
+            <!-- Second row connections -->
+            <div class="rope" style="left: 60px; width: 35px; bottom: 34px; height: 1.5px;"></div>
+            <div class="rope" style="left: 60px; width: 35px; bottom: 42px; height: 1.5px;"></div>
+
+            <!-- Third row connections -->
+            <div class="rope" style="left: 105px; width: 35px; bottom: 29px; height: 1.5px;"></div>
+            <div class="rope" style="left: 105px; width: 35px; bottom: 47px; height: 1.5px;"></div>
+
+            <!-- Fourth row connections -->
+            <div class="rope" style="left: 150px; width: 35px; bottom: 24px; height: 1.5px;"></div>
+            <div class="rope" style="left: 150px; width: 35px; bottom: 52px; height: 1.5px;"></div>
+
+            <!-- Fifth row connections (closest to sleigh) -->
+            <div class="rope" style="left: 195px; width: 35px; bottom: 19px; height: 1.5px;"></div>
+            <div class="rope" style="left: 195px; width: 35px; bottom: 57px; height: 1.5px;"></div>
+
+            <!-- Sleigh body with details -->
+            <div class="sleigh-body">
+                <div class="sleigh-trim"></div>
+                <div class="sleigh-back"></div>
+                <div class="sleigh-ornament ornament-1"></div>
+                <div class="sleigh-ornament ornament-2"></div>
+                <div class="sleigh-ornament ornament-3"></div>
+                <div class="sleigh-ornament ornament-4"></div>
+            </div>
+            <div class="sleigh-runner">
+                <div class="sleigh-runner-curve"></div>
+            </div>
+
+            <!-- Gift bag at the back of sleigh -->
+            <div class="sleigh-bag">
+                <div class="bag-tie"></div>
+                <div class="bag-highlight"></div>
+            </div>
+
+            <!-- Santa at the front with face details -->
+            <div class="santa">
+                <div class="santa-body">
+                    <div class="santa-belt">
+                        <div class="belt-buckle"></div>
+                    </div>
+                </div>
+                <div class="santa-head">
+                    <div class="santa-eye santa-eye-left"></div>
+                    <div class="santa-eye santa-eye-right"></div>
+                    <div class="santa-mouth"></div>
+                    <div class="santa-beard"></div>
+                    <div class="santa-hat">
+                        <div class="santa-hat-pom"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grass -->
+    <div class="grass"></div>
+
+    <!-- Snowman scene with kids -->
+    <div class="snowman-scene">
+        <div class="snowman">
+            <div class="snowman-bottom"></div>
+            <div class="snowman-middle"></div>
+            <div class="snowman-head"></div>
+            <div class="snowman-hat"></div>
+            <div class="snowman-hat-brim"></div>
+            <div class="snowman-eye eye-left"></div>
+            <div class="snowman-eye eye-right"></div>
+            <div class="snowman-nose"></div>
+            <div class="snowman-button button-1"></div>
+            <div class="snowman-button button-2"></div>
+        </div>
+        <div class="kid" style="left: -35px;">
+            <div class="kid-body">
+                <div class="kid-arm arm-left"></div>
+                <div class="kid-arm arm-right"></div>
+            </div>
+            <div class="kid-head"></div>
+            <div class="kid-hat"></div>
+        </div>
+        <div class="kid" style="left: 60px;">
+            <div class="kid-body" style="background: #f44336;">
+                <div class="kid-arm arm-left" style="background: #f44336;"></div>
+                <div class="kid-arm arm-right" style="background: #f44336;"></div>
+            </div>
+            <div class="kid-head"></div>
+            <div class="kid-hat" style="background: #2196f3;"></div>
+        </div>
+    </div>
+
+    <!-- Town -->
+    <div class="town" id="town"></div>
+
+    <!-- Falling presents container -->
+    <div id="presents-container"></div>
+
+    <!-- Snowflakes container -->
+    <div id="snow-container"></div>
+
+    <script>
+        // Create stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 60 + '%';
+            star.style.animationDelay = Math.random() * 2 + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Create suburban houses (not tall buildings)
+        const town = document.getElementById('town');
+        const buildingData = [
+            { width: 100, height: 80, windows: 4 },
+            { width: 90, height: 70, windows: 3 },
+            { width: 110, height: 85, windows: 4 },
+            { width: 95, height: 75, windows: 3 },
+            { width: 105, height: 80, windows: 4 },
+            { width: 88, height: 70, windows: 3 }
+        ];
+
+        buildingData.forEach((data, index) => {
+            const building = document.createElement('div');
+            building.className = 'building';
+            building.style.width = data.width + 'px';
+            building.style.height = data.height + 'px';
+
+            // Add roof
+            const roof = document.createElement('div');
+            roof.className = 'roof';
+            building.appendChild(roof);
+
+            // Add snow on roof for Christmas feel
+            const roofSnow = document.createElement('div');
+            roofSnow.className = 'roof-snow';
+            building.appendChild(roofSnow);
+
+            // Add wreath decoration (every other house)
+            if (index % 2 === 0) {
+                const wreath = document.createElement('div');
+                wreath.className = 'wreath';
+                const bow = document.createElement('div');
+                bow.className = 'wreath-bow';
+                wreath.appendChild(bow);
+                building.appendChild(wreath);
+            }
+
+            // Add chimney with smoke
+            const chimney = document.createElement('div');
+            chimney.className = 'chimney';
+            const smoke = document.createElement('div');
+            smoke.className = 'smoke';
+            smoke.style.animationDelay = Math.random() * 3 + 's';
+            chimney.appendChild(smoke);
+            building.appendChild(chimney);
+
+            // Add Christmas lights
+            const lights = document.createElement('div');
+            lights.className = 'lights';
+            for (let i = 0; i < 5; i++) {
+                const light = document.createElement('div');
+                light.className = 'light';
+                lights.appendChild(light);
+            }
+            building.appendChild(lights);
+
+            // Add rectangular windows in grid pattern
+            const cols = 3;
+            const rows = Math.ceil(data.windows / cols);
+            for (let i = 0; i < data.windows; i++) {
+                const window = document.createElement('div');
+                window.className = 'window';
+                window.style.width = '12px';
+                window.style.height = '16px';
+                const col = i % cols;
+                const row = Math.floor(i / cols);
+                window.style.left = (col + 1) * (data.width / (cols + 1)) - 6 + 'px';
+                window.style.top = (row + 1) * 30 + 10 + 'px';
+                building.appendChild(window);
+            }
+
+            town.appendChild(building);
+        });
+
+        // Create falling presents from Santa's sleigh
+        const presentsContainer = document.getElementById('presents-container');
+        const santaContainer = document.getElementById('santa-container');
+        const colors = ['#ff0000', '#00ff00', '#0000ff', '#ff00ff', '#ffff00'];
+
+        /* PRESENT SPAWNING LOGIC - Only spawn behind the sleigh */
+        function createPresent() {
+            const present = document.createElement('div');
+            present.className = 'present';
+
+            // Get sleigh position - bag is at the BACK (right side of container since sleigh is flipped)
+            const santaRect = santaContainer.getBoundingClientRect();
+
+            // Spawn from the back of sleigh (right edge) so gifts fall BEHIND it
+            const sleighBackX = santaRect.right - 100; // Back of sleigh where bag sits
+            const sleighY = santaRect.top + 35; // Vertical position at bag opening
+
+            // Set present initial position - starts at back of sleigh
+            present.style.left = sleighBackX + 'px';
+            present.style.top = sleighY + 'px';
+
+            const box = document.createElement('div');
+            box.className = 'present-box';
+            box.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+            const ribbonH = document.createElement('div');
+            ribbonH.className = 'box-ribbon-h';
+            const ribbonV = document.createElement('div');
+            ribbonV.className = 'box-ribbon-v';
+            const bow = document.createElement('div');
+            bow.className = 'bow';
+
+            box.appendChild(ribbonH);
+            box.appendChild(ribbonV);
+            box.appendChild(bow);
+            present.appendChild(box);
+
+            // Animation is 4 seconds with fade out at 70% (matches CSS @keyframes fall)
+            const duration = 4;
+
+            presentsContainer.appendChild(present);
+
+            // Remove from DOM after animation completes to prevent memory buildup
+            setTimeout(() => {
+                present.remove();
+            }, duration * 1000);
+        }
+
+        // Create presents at regular intervals
+        setInterval(() => {
+            createPresent();
+        }, 1200);
+
+        // Create snowflakes
+        const snowContainer = document.getElementById('snow-container');
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.className = 'snowflake';
+            snowflake.textContent = '❄';
+            snowflake.style.left = Math.random() * 100 + '%';
+            snowflake.style.fontSize = (Math.random() * 1.5 + 0.5) + 'em';
+            snowflake.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            snowflake.style.animationDelay = Math.random() * 5 + 's';
+            snowContainer.appendChild(snowflake);
+
+            setTimeout(() => {
+                snowflake.remove();
+                createSnowflake();
+            }, (parseFloat(snowflake.style.animationDuration) + parseFloat(snowflake.style.animationDelay)) * 1000);
+        }
+
+        for (let i = 0; i < 20; i++) {
+            setTimeout(() => createSnowflake(), i * 300);
+        }
+    </script>
+</body>
+</html>
